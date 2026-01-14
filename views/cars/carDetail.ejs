@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= title %>
+  </title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <%- include('../components/header.ejs', {activePage: '' })%>
+    </header>
+    <main>
+      <section class="car">
+        <div class="car__container">
+          <div class="<%= car.photo ? 'car__photo' : 'car__no-photo' %>">
+            <div class="car__img">
+              <img src="<%= car.photo ? `/${car.photo}` : '/images/gallery.png' %>" alt="Car photo">
+            </div>
+
+          </div>
+          <div class="car__info info-car">
+            <div class="info-car__header">
+              <h1 class="info-car__title">
+                <%= car.model %>
+              </h1>
+            </div>
+            <div class="info-car__body">
+              <p class="info-car__description">
+                <%= car.description %>
+              </p>
+            </div>
+            <div class="info-car__footer footer-car">
+              <div class="footer-car__top">
+                <ul class="footer-car__list">
+                  <li class="footer-car__item">
+                    <span>type car</span>
+                    <strong>
+                      <%= car.type %>
+                    </strong>
+                  </li>
+                  <li class="footer-car__item">
+                    <span>capacity</span>
+                    <strong>
+                      <%= car.capacity %>People
+                    </strong>
+                  </li>
+                  <li class="footer-car__item">
+                    <span>steering</span>
+                    <strong>
+                      <%= car.steering %>
+                    </strong>
+                  </li>
+                  <li class="footer-car__item">
+                    <span>gasoline</span>
+                    <strong>
+                      <%= car.gasoline %>L
+                    </strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="footer-car__bottom">
+                <div class="footer-car__price">
+                  <strong>&#36;<%= car.price%>&#47;</strong>
+                  <span>day</span>
+                </div>
+                <a href="#" class="footer-car__link">rent now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <%- include('../components/footer.ejs') %>
+    </footer>
+  </div>
+
+
+</body>
+
+</html>

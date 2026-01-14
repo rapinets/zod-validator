@@ -1,0 +1,22 @@
+.main__container {
+  padding-block: 4rem;
+}
+
+.main__inner {
+  background-color: #fff;
+  border-radius: 0.625rem;
+  padding: 1.5rem;
+}
+
+.main__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1A202C;
+  text-transform: uppercase;
+  margin-block-end: 2rem;
+}
+
+.main__text {
+  color: #596780;
+  font-size: 1.25rem;
+}

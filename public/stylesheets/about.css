@@ -1,0 +1,42 @@
+.actions-header {
+  flex-basis: 20%;
+  display: flex;
+  column-gap: 1rem;
+}
+
+.actions-header__link {
+  aspect-ratio: 1;
+  width: 1.5rem;
+  /* 24/16 */
+  transition: scale 0.5;
+}
+
+.actions-header__link:hover {
+  transform: scale(1.2);
+}
+
+.actions-header__photo {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: 1.5rem;
+}
+
+.about__container {
+  padding-block: 2rem;
+}
+
+.about__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1A202C;
+  text-transform: uppercase;
+  margin-block-end: 2rem;
+}
+
+.about__text {
+  color: #90A3BF;
+}
+
+.about__text:not(:last-child) {
+  margin-block-end: 1.5rem;
+}

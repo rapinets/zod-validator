@@ -1,0 +1,23 @@
+<div class="header__container">
+  <div class="header__logo logo">
+    <strong>carrent</strong>
+  </div>
+  <nav class="header__menu menu">
+    <div class="menu__body">
+      <ul class="menu__list">
+        <li class="menu__item">
+          <a href="/" class="<%= activePage === 'home' ? 'active' : '' %>">Home</a>
+        </li>
+        <li class="menu__item">
+          <a href="/about.html" class="menu__link">About</a>
+        </li>
+        <li class="menu__item">
+          <a href="/cars" class="<%= activePage === 'cars' ? 'active' : '' %>">Cars</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="header__buttons">
+    <a href="/cars/create" class="card__btn">&#43; new</a>
+  </div>
+</div>

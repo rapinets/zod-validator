@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= title %>
+  </title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <script>
+    async function deleteCar(id) {
+      try {
+        const response = await fetch('/cars', {
+          method: 'delete',
+          headers: {
+            'content-type': 'application/json',
+          },
+          body: JSON.stringify({ id }),
+        })
+        if (response.ok) {
+          window.location.reload()
+        }
+      } catch (error) {
+        console.log(error)
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <%- include('../components/carListHeader.ejs', {activePage: 'cars' })%>
+    </header>
+    <main>
+      <section class="cars-list">
+        <div class="cars-list__container">
+          <ul class="cards__list cards">
+            <% cars.forEach((car)=> { %>
+              <li class="cards__wrapper">
+                <article class="cards__item card">
+                  <div class="card__header">
+                    <h3 class="card__title">
+                      <%= car.model %>
+                    </h3>
+                    <span class="card__subtitle">
+                      <%= car.type %>
+                    </span>
+                  </div>
+                  <div class="card__figure">
+                    <div class="<%= car.photo ? 'card__photo' : 'card__no-photo' %>">
+                      <img src="<%= car.photo ?? '/images/gallery.png' %>" alt="Car photo">
+                    </div>
+                    <div class="card__shadow"></div>
+                  </div>
+                  <div class="card__body body-card">
+                    <div class="body-card__item">
+                      <div class="body-card__img"><img src="/images/gas-station.svg" alt="Gas station vector image">
+                      </div>
+                      <span>
+                        <%= car.gasoline %>L
+                      </span>
+                    </div>
+                    <div class="body-card__item">
+                      <div class="body-card__img"><img src="/images/Car.svg" alt="Steering wheel vector image"></div>
+                      <span>
+                        <%= car.steering%>
+                      </span>
+                    </div>
+                    <div class="body-card__item">
+                      <div class="body-card__img"><img src="/images/profile-2user.svg" alt="Vector image 2 users">
+                      </div>
+                      <span>
+                        <%= car.capacity%> People
+                      </span>
+                    </div>
+                  </div>
+                  <div class="card__footer">
+                    <div class="card__price">
+                      <strong>&#36;<%= car.price%>&#47;</strong>
+                      <span>day</span>
+                    </div>
+                    <a href="<%= `/cars/${car.id}` %>" class="card__btn">rent now</a>
+                  </div>
+                </article>
+                <div class="cards__buttons">
+                  <a href="<%= `/cars/update/${car.id}` %>" class="cards__edit card__btn">Edit</a>
+                  <button class="cards__del" onclick="deleteCar('<%=car.id%>')">Delete</button>
+                </div>
+              </li>
+              <% }) %>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <footer>
+      <%- include('../components/footer.ejs') %>
+    </footer>
+  </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= title %>
+  </title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <script>
+    function handleImageInput(event) {
+      const file = event.target.files[0]
+
+      if (file) {
+        const imgEl = document.getElementById('carPhoto')
+        const reader = new FileReader()
+        reader.onload = function (e) {
+          imgEl.src = e.target.result
+        }
+        reader.readAsDataURL(file)
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <%- include('../components/header.ejs', {activePage: '' })%>
+    </header>
+    <main>
+      <div class="form__container">
+        <form action="<%= car.id ? `/cars/update/${car.id}` : '/cars/create' %>" class="car-form form"
+          enctype="multipart/form-data" method="post">
+          <h1 class="form__title">
+            <%= car.id ? 'Edit car' : 'Add new car' %>
+          </h1>
+          <% if (errors?.length) { %>
+            <ul class="form__errors errors">
+              <% for (error of errors) {%>
+                <li class="errors__item">
+                  <%= error %>
+                </li>
+                <%} %>
+            </ul>
+            <% } %>
+              <div class="form__inner">
+                <div class="form__group">
+                  <label for="model" class="form__label">Car model</label>
+                  <input id="model" name="model" type="text" value="<%= car.model %>" class="form__input"
+                    placeholder="Car model">
+                </div>
+                <div class="form__group">
+                  <label for="type" class="form__label">Car type</label>
+                  <input id="type" name="type" type="text" value="<%= car.type %>" class="form__input"
+                    placeholder="Car type">
+                </div>
+                <div class="form__group">
+                  <label for="gasoline" class="form__label">Fuel tank capacity</label>
+                  <input id="gasoline" name="gasoline" type="text" value="<%= car.gasoline %>" class="form__input"
+                    placeholder="Fuel tank capacity">
+                </div>
+                <div class="form__group">
+                  <label for="steering" class="form__label">Type of gearbox</label>
+                  <input id="steering" name="steering" type="text" value="<%= car.steering %>" class="form__input"
+                    placeholder="Type of gearbox">
+                </div>
+                <div class="form__group">
+                  <label for="capacity" class="form__label">Number of passengers in the car</label>
+                  <input id="capacity" name="capacity" type="text" value="<%= car.capacity %>" class="form__input"
+                    placeholder="Number of passengers in the car">
+                </div>
+                <div class="form__group">
+                  <label for="price" class="form__label">Price per day</label>
+                  <input id="price" name="price" type="text" value="<%= car.price %>" class="form__input"
+                    placeholder="Price per day">
+                </div>
+                <div class="form__group">
+                  <label for="photo" class="form__label card__btn">Car photo</label>
+                  <input id="photo" name="photo" type="file" value="<%= car.photo %>" hidden
+                    onchange="handleImageInput(event)" accept="image/*">
+                  <div>
+                    <img id="carPhoto" src="<%= car.photo ? `/${car.photo}` : '/images/gallery.png' %>" alt="Car photo">
+                  </div>
+                </div>
+                <div class="form__group">
+                  <label for="description" class="form__label">Car description</label>
+                  <textarea id="description" name="description" class="form__textarea" placeholder="Car description"
+                    rows="5"><%= car.description %></textarea>
+                </div>
+              </div>
+              <button class="form__btn card__btn">
+                <%= car.id ? 'Save' : 'Create' %>
+              </button>
+        </form>
+      </div>
+    </main>
+    <footer>
+      <%- include('../components/footer.ejs') %>
+    </footer>
+  </div>
+
+
+</body>
+
+</html>
